@@ -5,24 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Girlfriend's Day, Aly 💜</title>
 
-<!-- ============================================================
-     FONTS
-============================================================ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-  /* ============================================================
-     🎨 EASY CUSTOMIZATION ZONE — edit these variables freely
-  ============================================================ */
   :root{
-    --plum-dark:#241129;      /* deep background */
-    --plum:#3a1a42;           /* secondary background */
-    --blush:#f6c9d6;          /* soft pink */
-    --rose:#d64d6f;           /* accent rose */
-    --gold:#e3b567;           /* gold accent */
-    --cream:#fbf2ea;          /* light text */
+    --plum-dark:#241129;      
+    --plum:#3a1a42;          
+    --blush:#f6c9d6;         
+    --rose:#d64d6f;           
+    --gold:#e3b567;           
+    --cream:#fbf2ea;         
   }
 
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -35,7 +29,6 @@
     min-height:100vh;
   }
 
-  /* ---------- floating hearts background ---------- */
   #hearts-canvas{
     position:fixed;
     top:0; left:0;
@@ -44,7 +37,6 @@
     z-index:1;
   }
 
-  /* ---------- hero ---------- */
   .hero{
     position:relative;
     z-index:2;
@@ -101,7 +93,6 @@
     50%{transform:translateY(8px);}
   }
 
-  /* ---------- section shell ---------- */
   section{
     position:relative;
     z-index:2;
@@ -118,7 +109,6 @@
     margin-bottom:2.5rem;
   }
 
-  /* ---------- gallery ---------- */
   .gallery{
     display:grid;
     grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
@@ -158,7 +148,6 @@
     color:var(--cream);
   }
 
-  /* lightbox */
   #lightbox{
     position:fixed; inset:0;
     background:rgba(10,4,12,0.92);
@@ -185,7 +174,6 @@
     cursor:pointer;
   }
 
-  /* ---------- letter / envelope ---------- */
   .envelope-wrap{
     display:flex;
     flex-direction:column;
@@ -278,7 +266,6 @@
     color:var(--rose);
   }
 
-  /* ---------- music player ---------- */
   #music-player{
     position:fixed;
     bottom:1.4rem;
@@ -338,11 +325,8 @@
 
 <canvas id="hearts-canvas"></canvas>
 
-<!-- ============================================================
-     HERO — edit the name / greeting / subtitle here
-============================================================ -->
 <section class="hero">
-  <div class="eyebrow">Girlfriend's Day</div>
+  <div class="eyebrow">by kiko</div>
   <h1>Happy<br><span class="name" id="gf-name">Aly's</span> Day</h1>
   <p class="subtitle" id="gf-subtitle">
     Every day with you feels like a celebration, but today is all about you, popo.
@@ -350,11 +334,6 @@
   <div class="scroll-hint">scroll down ↓</div>
 </section>
 
-<!-- ============================================================
-     GALLERY — replace the src paths below with your own photos.
-     Put your images inside the "images" folder next to this file.
-     Add or remove <figure> blocks as needed.
-============================================================ -->
 <section id="gallery-section">
   <h2 class="section-title">Our Moments</h2>
   <div class="gallery" id="gallery">
@@ -383,12 +362,8 @@
   <img id="lightbox-img" src="" alt="">
 </div>
 
-<!-- ============================================================
-     LETTER — edit the text inside the .letter div below.
-     Click the envelope to reveal it.
-============================================================ -->
 <section id="letter-section">
-  <h2 class="section-title">A Letter For My Aly</h2>
+  <h2 class="section-title">Letter For My Aly</h2>
   <div class="envelope-wrap">
     <div class="envelope" id="envelope" onclick="toggleEnvelope()">
       <div class="envelope-back"></div>
@@ -404,7 +379,7 @@ Happy Girlfriend's Day!!! i know were not like bf and gf now but i wanna do gree
 
 i admire you aly. when i say that word, u might thinkit feels so small for what i mean but i do admire the architecture of your spirit, the integrity of your quiet, the kindness in your stillness. you are a lesson in being and i am a devoted student, learning not by lecture, but by the profound example of your existence beside mine. so this is my confession, whispered into the kind silence youve gifted me. my love lingers. it dwells in the unsaid things that hang in the air between us, thicker and more real than any word i could speak. it stays. it is the quiet weight i carry, and it has become the anchor that steadies me, not the burden that sinks. let me love you with this gentle, it is the purest thing i have ever written, and in the end im always grateful and bless to be loved by you.
 
-to more days of kulitan and bardagulan. your popo is always here for u po. i know this may sound cringe but i love you so much, and i cant wait to see what the future holds for us.
+to more days of kulitan and bardagulan. your popo is always here for u po. just like what the balisong said "youve everything i wanted" i know this may sound cringe but i love you so much, and i cant wait to see what the future holds for us.
       <span class="signature">— Kiko</span>
     </div>
   </div>
@@ -414,10 +389,6 @@ to more days of kulitan and bardagulan. your popo is always here for u po. i kno
   made by popo, for popo 
 </footer>
 
-<!-- ============================================================
-     MUSIC PLAYER — put your song file inside the "music" folder
-     and update the src path below.
-============================================================ -->
 <div id="music-player">
   <button id="music-toggle" onclick="toggleMusic()">▶</button>
   <span id="music-label">this song is us</span>
@@ -427,9 +398,6 @@ to more days of kulitan and bardagulan. your popo is always here for u po. i kno
 </audio>
 
 <script>
-  /* ============================================================
-     Floating hearts background animation
-  ============================================================ */
   const canvas = document.getElementById('hearts-canvas');
   const ctx = canvas.getContext('2d');
   function resize(){canvas.width = window.innerWidth; canvas.height = window.innerHeight;}
@@ -477,9 +445,6 @@ to more days of kulitan and bardagulan. your popo is always here for u po. i kno
   }
   animate();
 
-  /* ============================================================
-     Lightbox
-  ============================================================ */
   function openLightbox(src){
     document.getElementById('lightbox-img').src = src;
     document.getElementById('lightbox').classList.add('open');
@@ -490,9 +455,6 @@ to more days of kulitan and bardagulan. your popo is always here for u po. i kno
     }
   }
 
-  /* ============================================================
-     Envelope / letter reveal
-  ============================================================ */
   function toggleEnvelope(){
     const env = document.getElementById('envelope');
     const letter = document.getElementById('letter');
@@ -507,9 +469,6 @@ to more days of kulitan and bardagulan. your popo is always here for u po. i kno
     }
   }
 
-  /* ============================================================
-     Music player controls
-  ============================================================ */
   const audio = document.getElementById('bg-audio');
   const musicBtn = document.getElementById('music-toggle');
   let playing = false;
