@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Girlfriend's Day, Aly 💜</title>
+
+<!-- ============================================================
+     FONTS
+============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     🎨 EASY CUSTOMIZATION ZONE — edit these variables freely
+  ============================================================ */
+  :root{
+    --plum-dark:#241129;      /* deep background */
+    --plum:#3a1a42;           /* secondary background */
+    --blush:#f6c9d6;          /* soft pink */
+    --rose:#d64d6f;           /* accent rose */
+    --gold:#e3b567;           /* gold accent */
+    --cream:#fbf2ea;          /* light text */
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    background:radial-gradient(circle at 50% 0%, var(--plum) 0%, var(--plum-dark) 70%);
+    color:var(--cream);
+    font-family:'Cormorant Garamond', serif;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  /* ---------- floating hearts background ---------- */
+  #hearts-canvas{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    z-index:1;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem 1.2rem;
+  }
+
+  .eyebrow{
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.75rem;
+    color:var(--gold);
+    margin-bottom:1.2rem;
+  }
+
+  .hero h1{
+    font-family:'Tangerine', cursive;
+    font-size:clamp(4rem, 14vw, 9rem);
+    line-height:0.9;
+    color:var(--blush);
+    text-shadow:0 0 40px rgba(214,77,111,0.45);
+  }
+
+  .hero .name{
+    color:var(--gold);
+    text-shadow:0 0 40px rgba(227,181,103,0.55);
+  }
+
+  .hero p.subtitle{
+    margin-top:1rem;
+    font-size:clamp(1.1rem,3vw,1.5rem);
+    font-style:italic;
+    color:var(--cream);
+    max-width:32rem;
+  }
+
+  .scroll-hint{
+    margin-top:3rem;
+    font-size:0.85rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--blush);
+    opacity:0.7;
+    animation:bounce 2.4s infinite;
+  }
+
+  @keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(8px);}
+  }
+
+  /* ---------- section shell ---------- */
+  section{
+    position:relative;
+    z-index:2;
+    max-width:60rem;
+    margin:0 auto;
+    padding:5rem 1.5rem;
+  }
+
+  .section-title{
+    text-align:center;
+    font-family:'Tangerine', cursive;
+    font-size:clamp(2.6rem,6vw,4rem);
+    color:var(--blush);
+    margin-bottom:2.5rem;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
+    gap:1.2rem;
+  }
+
+  .gallery figure{
+    position:relative;
+    border-radius:10px;
+    overflow:hidden;
+    aspect-ratio:1/1;
+    background:var(--plum);
+    border:1px solid rgba(227,181,103,0.35);
+    cursor:pointer;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+
+  .gallery figure:hover{
+    transform:translateY(-6px) rotate(-1deg);
+    box-shadow:0 18px 35px rgba(0,0,0,0.45);
+  }
+
+  .gallery img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .gallery figcaption{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    padding:0.6rem 0.8rem;
+    font-size:0.95rem;
+    font-style:italic;
+    background:linear-gradient(transparent, rgba(0,0,0,0.65));
+    color:var(--cream);
+  }
+
+  /* lightbox */
+  #lightbox{
+    position:fixed; inset:0;
+    background:rgba(10,4,12,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    padding:1.5rem;
+  }
+  #lightbox.open{display:flex;}
+  #lightbox img{
+    max-width:100%;
+    max-height:85vh;
+    border-radius:8px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  }
+  #lightbox-close{
+    position:absolute;
+    top:1.5rem; right:1.5rem;
+    font-size:2rem;
+    color:var(--cream);
+    background:none;
+    border:none;
+    cursor:pointer;
+  }
+
+  /* ---------- letter / envelope ---------- */
+  .envelope-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1.5rem;
+  }
+
+  .envelope{
+    width:min(90vw, 340px);
+    aspect-ratio:3/2;
+    position:relative;
+    cursor:pointer;
+    perspective:1200px;
+  }
+
+  .envelope-back{
+    position:absolute; inset:0;
+    background:linear-gradient(135deg, var(--rose), #8f2f4d);
+    border-radius:8px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.4);
+  }
+
+  .envelope-flap{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:52%;
+    background:linear-gradient(135deg, #b23b58, var(--rose));
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    transform-origin:top;
+    transition:transform .6s cubic-bezier(.6,-0.28,.74,.05);
+    border-radius:8px 8px 0 0;
+    z-index:3;
+  }
+
+  .envelope.open .envelope-flap{
+    transform:rotateX(180deg);
+  }
+
+  .seal{
+    position:absolute;
+    top:38%; left:50%;
+    transform:translate(-50%,-50%);
+    width:56px; height:56px;
+    background:var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Tangerine', cursive;
+    font-size:1.8rem;
+    color:var(--plum-dark);
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+    z-index:4;
+    transition:opacity .3s ease;
+  }
+  .envelope.open .seal{opacity:0; pointer-events:none;}
+
+  .envelope-hint{
+    font-style:italic;
+    color:var(--blush);
+    opacity:0.8;
+    font-size:1rem;
+  }
+
+  .letter{
+    max-width:34rem;
+    margin-top:1rem;
+    background:var(--cream);
+    color:#3a1a2e;
+    padding:2.5rem 2rem;
+    border-radius:6px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+    font-size:1.25rem;
+    line-height:1.7;
+    white-space:pre-line;
+    display:none;
+    transform:translateY(-10px);
+    opacity:0;
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .letter.show{
+    display:block;
+    opacity:1;
+    transform:translateY(0);
+  }
+  .letter .signature{
+    display:block;
+    margin-top:1.5rem;
+    font-family:'Tangerine', cursive;
+    font-size:2.2rem;
+    text-align:right;
+    color:var(--rose);
+  }
+
+  /* ---------- music player ---------- */
+  #music-player{
+    position:fixed;
+    bottom:1.4rem;
+    right:1.4rem;
+    z-index:40;
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+    background:rgba(36,17,41,0.85);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(227,181,103,0.4);
+    border-radius:50px;
+    padding:0.6rem 1rem;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+  }
+
+  #music-toggle{
+    width:2.6rem; height:2.6rem;
+    border-radius:50%;
+    border:none;
+    background:var(--rose);
+    color:var(--cream);
+    font-size:1.1rem;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .2s ease;
+  }
+  #music-toggle:hover{transform:scale(1.08);}
+
+  #music-label{
+    font-size:0.85rem;
+    font-style:italic;
+    color:var(--blush);
+    max-width:9rem;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  footer{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:3rem 1.5rem 5rem;
+    font-style:italic;
+    color:var(--blush);
+    opacity:0.75;
+    font-size:1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .scroll-hint, .gallery figure{animation:none; transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="hearts-canvas"></canvas>
+
+<!-- ============================================================
+     HERO — edit the name / greeting / subtitle here
+============================================================ -->
+<section class="hero">
+  <div class="eyebrow">Girlfriend's Day</div>
+  <h1>Happy<br><span class="name" id="gf-name">Aly's</span> Day</h1>
+  <p class="subtitle" id="gf-subtitle">
+    Every day with you feels like a celebration, but today is all about you, popo.
+  </p>
+  <div class="scroll-hint">scroll down ↓</div>
+</section>
+
+<!-- ============================================================
+     GALLERY — replace the src paths below with your own photos.
+     Put your images inside the "images" folder next to this file.
+     Add or remove <figure> blocks as needed.
+============================================================ -->
+<section id="gallery-section">
+  <h2 class="section-title">Our Moments</h2>
+  <div class="gallery" id="gallery">
+    <figure onclick="openLightbox('images/photo1.jpg')">
+      <img src="images/photo1.jpg" alt="Memory 1" onerror="this.src='images/photo1.jpg'">
+      <figcaption>our first meet and photobooth pic :p</figcaption>
+    </figure>
+    <figure onclick="openLightbox('images/photo2.jpg')">
+      <img src="images/photo2.jpg" alt="Memory 2" onerror="this.src='images/photo2.jpg'">
+      <figcaption>24 chicken after church</figcaption>
+    </figure>
+    <figure onclick="openLightbox('images/photo3.jpg')">
+      <img src="images/photo3.jpg" alt="Memory 3" onerror="this.src='images/photo3.jpg'">
+      <figcaption>i do love this pic of ours</figcaption>
+    </figure>
+    <figure onclick="openLightbox('images/photo4.jpg')">
+      <img src="images/photo4.jpg" alt="Memory 4" onerror="this.src='images/photo4.jpg'">
+      <figcaption>parang alliana dolina at cj cansino lang</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- lightbox for enlarged photos -->
+<div id="lightbox" onclick="closeLightbox(event)">
+  <button id="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- ============================================================
+     LETTER — edit the text inside the .letter div below.
+     Click the envelope to reveal it.
+============================================================ -->
+<section id="letter-section">
+  <h2 class="section-title">A Letter For My Aly</h2>
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope" onclick="toggleEnvelope()">
+      <div class="envelope-back"></div>
+      <div class="envelope-flap"></div>
+      <div class="seal">A</div>
+    </div>
+    <div class="envelope-hint" id="envelope-hint">tap the envelope to open your letter</div>
+
+    <div class="letter" id="letter">
+To Popo,
+
+Happy Girlfriend's Day! i know were not like bf and gf now but i wanna do greet u lang bc u deserve naman to be greated by po. i just want you to know how much joy you bring into my life, every single day. Your smile, your laugh, the little things you do without even thinking about it aly, they all mean the world to me.
+
+Thank you for being exactly who you are, im so lucky to be loved by you.
+
+To more days of kulitan and bardagulan. your popo is always here for u po. i know this may sound cringe but i love you so much, and i cant wait to see what the future holds for us.
+      <span class="signature">— Kiko</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  made by popo, just for you
+</footer>
+
+<!-- ============================================================
+     MUSIC PLAYER — put your song file inside the "music" folder
+     and update the src path below.
+============================================================ -->
+<div id="music-player">
+  <button id="music-toggle" onclick="toggleMusic()">▶</button>
+  <span id="music-label">this song always reminds me of us</span>
+</div>
+<audio id="bg-audio" loop>
+  <source src="music/our-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  /* ============================================================
+     Floating hearts background animation
+  ============================================================ */
+  const canvas = document.getElementById('hearts-canvas');
+  const ctx = canvas.getContext('2d');
+  function resize(){canvas.width = window.innerWidth; canvas.height = window.innerHeight;}
+  window.addEventListener('resize', resize);
+  resize();
+
+  const hearts = [];
+  const HEART_COUNT = 26;
+  function makeHeart(){
+    return {
+      x: Math.random()*canvas.width,
+      y: canvas.height + Math.random()*200,
+      size: 10 + Math.random()*16,
+      speed: 0.4 + Math.random()*0.9,
+      drift: (Math.random()-0.5)*0.6,
+      opacity: 0.15 + Math.random()*0.35
+    };
+  }
+  for(let i=0;i<HEART_COUNT;i++) hearts.push(makeHeart());
+
+  function drawHeart(h){
+    ctx.save();
+    ctx.translate(h.x, h.y);
+    ctx.scale(h.size/20, h.size/20);
+    ctx.beginPath();
+    ctx.moveTo(0,4);
+    ctx.bezierCurveTo(0,-2,-10,-2,-10,6);
+    ctx.bezierCurveTo(-10,14,0,18,0,22);
+    ctx.bezierCurveTo(0,18,10,14,10,6);
+    ctx.bezierCurveTo(10,-2,0,-2,0,4);
+    ctx.fillStyle = `rgba(246,201,214,${h.opacity})`;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    hearts.forEach(h=>{
+      h.y -= h.speed;
+      h.x += h.drift;
+      if(h.y < -30){Object.assign(h, makeHeart(), {y: canvas.height + 20});}
+      drawHeart(h);
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  /* ============================================================
+     Lightbox
+  ============================================================ */
+  function openLightbox(src){
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(e){
+    if(e.target.id === 'lightbox' || e.target.id === 'lightbox-close'){
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  }
+
+  /* ============================================================
+     Envelope / letter reveal
+  ============================================================ */
+  function toggleEnvelope(){
+    const env = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const hint = document.getElementById('envelope-hint');
+    env.classList.toggle('open');
+    if(env.classList.contains('open')){
+      setTimeout(()=> letter.classList.add('show'), 300);
+      hint.textContent = 'tap again to close';
+    } else {
+      letter.classList.remove('show');
+      hint.textContent = 'tap the envelope to open your letter';
+    }
+  }
+
+  /* ============================================================
+     Music player controls
+  ============================================================ */
+  const audio = document.getElementById('bg-audio');
+  const musicBtn = document.getElementById('music-toggle');
+  let playing = false;
+  function toggleMusic(){
+    if(playing){
+      audio.pause();
+      musicBtn.textContent = '▶';
+    } else {
+      audio.play().catch(()=>{ /* file missing or blocked until user gesture */ });
+      musicBtn.textContent = '❚❚';
+    }
+    playing = !playing;
+  }
+</script>
+
+</body>
+</html>
